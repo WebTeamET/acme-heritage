@@ -1,0 +1,49 @@
+name: Sync Staging from Production
+
+# Refreshes staging DOWN from production so reviewers see real, current content.
+# Runs nightly (02:00 UTC, off-peak) and on demand. Must live on the default branch (main) for the
+# schedule to be active. Syncs the staging D1, the staging R2 bucket (if rclone is configured), and
+# the staging redirects KV namespace.
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: sync-staging
+  cancel-in-progress: false
+
+env:
+  NODE_OPTIONS: --no-deprecation
+
+jobs:
+  sync:
+    name: prod -> staging
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # No PAYLOAD_SECRET needed: sync:staging and migrate:staging hardcode PAYLOAD_SECRET=ignore,
+      # and the deployed Worker reads the real secret from its Cloudflare Worker secret at runtime.
+      # R2 S3 credentials (an R2 API token) for the media sync. If unset, media sync is skipped.
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install rclone (for R2 media sync)
+        run: sudo apt-get update && sudo apt-get install -y rclone
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      # sync:staging copies prod D1 down, then re-applies migrations so staging's schema matches the
+      # branch (production may be behind on migrations — "data down, schema up").
+      - name: Sync staging from production (D1 + media + redirects + migrate)
+        run: pnpm run sync:staging

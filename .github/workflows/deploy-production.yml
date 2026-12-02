@@ -1,0 +1,44 @@
+name: Deploy Production
+
+# Sole deployer for production. On merge to `main`, this job pauses until a Required Reviewer
+# approves the `production` GitHub Environment (Settings -> Environments -> production ->
+# Required reviewers). Approval is the manual go-live gate; in-house owns it.
+#
+# CLOUDFLARE_ENV is empty -> opennext/wrangler use the top-level config -> production worker + domain.
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  NODE_OPTIONS: --no-deprecation
+
+jobs:
+  deploy:
+    name: build & deploy (production)
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Build-time only and NOT sensitive. The deployed Worker reads the real PAYLOAD_SECRET from its
+      # encrypted Cloudflare Worker secret at runtime (set via `wrangler secret put`).
+      PAYLOAD_SECRET: build-time-placeholder-runtime-uses-worker-secret
+      CLOUDFLARE_ENV: ""
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Deploy to production (migrate + build + deploy)
+        run: pnpm run deploy:production

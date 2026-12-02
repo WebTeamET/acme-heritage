@@ -1,0 +1,61 @@
+name: CI
+
+# Quality gates for pull requests into staging and main.
+#
+# This workflow is credential-free by design (no Cloudflare secrets): it runs against a LOCAL
+# Miniflare D1 only, so forks/PRs can never touch staging or production. A full production build
+# is NOT run here because it connects to the remote D1 — that happens at deploy time instead.
+
+on:
+  pull_request:
+    branches: [staging, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_OPTIONS: --no-deprecation
+
+jobs:
+  quality:
+    name: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm run lint
+      - name: Type-check
+        run: pnpm exec tsc --noEmit
+      - name: Migration drift check
+        run: pnpm run check:migrations
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    env:
+      # Placeholder secret for the local test database only — never used at runtime.
+      PAYLOAD_SECRET: ci-placeholder-secret-not-used-in-production
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      # NODE_ENV unset -> remoteBindings=false -> migrations + tests run against a LOCAL Miniflare D1.
+      - name: Apply migrations to local D1 and run integration tests
+        run: pnpm run test:int:ci

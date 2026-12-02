@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import './css/base.css';
+@import './css/layout.css';
+@import './css/utilities.css';
+@import './css/component.css';
+
+@theme { 
+  --color-white: #ffffff;   
+  --color-black: #000000;
+  --color-brand: #233033; 
+  --color-cream: #f4f0e7;
+  --color-ink: #4c483f;
+  --color-ink-dark: #202B2D;
+  --color-header-light: #e4e3e9;
+  --color-overlay: #0c0b09;
+  --color-divider: #e8e8e8;
+  --color-gold: #b48a58;
+  --color-forest: #0f1b06;
+
+  --shadow-postcard: -6px 4px 4px -3px rgb(0 0 0 / 0.65);
+  --drop-shadow-sketch: -3px 4px 4px rgb(0 0 0 / 0.32);
+  --drop-shadow-card: 0px 4px 4px rgb(0 0 0 / 0.25);
+
+  --spacing: 1px;
+
+  --font-body: var(--font-poppins), sans-serif;
+  --font-accent: var(--font-nycd), cursive;
+  --font-display: var(--font-amarna), sans-serif;
+  --font-stat: var(--font-anek-kannada), sans-serif;
+
+  --breakpoint-2000: 2000px;
+  --breakpoint-1920: 1921px;
+  --breakpoint-1600: 1601px;
+  --breakpoint-1512: 1513px;
+  --breakpoint-1440: 1441px;
+  --breakpoint-1439: 1440px;
+  --breakpoint-1366: 1367px;
+  --breakpoint-1199: 1200px;
+  --breakpoint-1024: 1025px;
+  --breakpoint-1023: 1024px;
+  --breakpoint-992: 993px;
+  --breakpoint-768: 769px;
+  --breakpoint-767: 768px;
+  --breakpoint-640: 641px;
+  --breakpoint-576: 577px;
+  --breakpoint-425: 426px;
+  --breakpoint-410: 410px;
+  --breakpoint-375: 376px;
+  --breakpoint-374: 375px;
+  --breakpoint-325: 325px;
+}

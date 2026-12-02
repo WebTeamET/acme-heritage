@@ -1,0 +1,82 @@
+name: Deploy Staging
+
+# Sole deployer for staging. Cloudflare's automatic git builds must be DISABLED for both Workers,
+# or they will race this workflow. On merge to `staging`: migrate the staging D1, then build + deploy.
+# deploy:staging runs deploy:database (migrate runs BEFORE build, which is required because the
+# OpenNext build connects to the remote staging D1) then deploy:app.
+
+on:
+  push:
+    branches: [staging]
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+env:
+  NODE_OPTIONS: --no-deprecation
+
+jobs:
+  deploy:
+    name: build & deploy (staging)
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Build-time only and NOT sensitive. The deployed Worker reads the real PAYLOAD_SECRET from its
+      # encrypted Cloudflare Worker secret at runtime (set via `wrangler secret put --env staging`).
+      PAYLOAD_SECRET: build-time-placeholder-runtime-uses-worker-secret
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Deploy to staging (migrate + build + deploy)
+        run: pnpm run deploy:staging
+
+      # Worker size trend. The upload itself hard-fails above Cloudflare's limit (10 MB gzipped on the
+      # Paid plan), so this exists to warn BEFORE the ceiling, not to enforce it. It re-bundles the
+      # already-built .open-next output with `--dry-run` (no deploy) purely to read wrangler's own
+      # `Total Upload / gzip` figure. Staging only: it deploys on every merge, so it is the early
+      # warning surface; production would report the number too late to act on.
+      # Measured baselines (see docs/UPGRADING.md): bare boilerplate ~3,962 KiB gzipped; a complete
+      # marketing site ~4,724 KiB. A jump toward the threshold means a heavy SERVER-side dependency
+      # was added — client-side code ships as assets and does not count.
+      - name: Report Worker bundle size
+        if: always()
+        env:
+          WARN_KIB: 8192 # ~8 MB gzipped: ~1.7x a real site, ~2 MB below the hard limit
+        run: |
+          set -euo pipefail
+          if [ ! -f .open-next/worker.js ]; then
+            echo "No .open-next/worker.js — build did not complete; skipping size report." >&2
+            exit 0
+          fi
+          out=$(pnpm exec wrangler deploy --dry-run --env staging 2>&1 || true)
+          # Strip ANSI colour codes before parsing, in case wrangler emits them.
+          line=$(printf '%s\n' "$out" | sed -E 's/\x1b\[[0-9;]*[a-zA-Z]//g' \
+                 | grep -E 'Total Upload:' | tail -1 || true)
+          gzip_kib=$(printf '%s\n' "$line" | sed -nE 's/.*gzip: *([0-9]+(\.[0-9]+)?) *KiB.*/\1/p')
+          if [ -z "$gzip_kib" ]; then
+            echo "Could not determine bundle size from wrangler output; skipping." >&2
+            exit 0
+          fi
+          echo "$line"
+          {
+            echo "### Worker bundle size"
+            echo ""
+            echo "\`$line\`"
+            echo ""
+            echo "Limit: **10 MB gzipped** (Paid plan). Warning threshold: **${WARN_KIB} KiB**."
+            echo "Baselines — bare boilerplate ~3,962 KiB · full marketing site ~4,724 KiB."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(printf '%.0f' "$gzip_kib")" -ge "$WARN_KIB" ]; then
+            echo "::warning title=Worker bundle size::${gzip_kib} KiB gzipped is at or above the ${WARN_KIB} KiB warning threshold (hard limit 10 MB). A heavy server-side dependency was likely added — see docs/UPGRADING.md 'Worker size budget'."
+          fi

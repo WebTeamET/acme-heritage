@@ -1,0 +1,615 @@
+/* ===== Button — Outlined : section start ===== */
+.btn-outlined {
+  @apply inline-flex items-center justify-center px-15 992:px-20 pt-10 pb-9 cursor-pointer uppercase font-normal font-display text-14 leading-19 transition-colors duration-300;
+  border-style: solid;
+  border-width: 1px;
+  border-image-slice: 1;
+  border-image-width: 1px;
+  border-image-repeat: stretch;
+}
+
+.btn-outlined-brand {
+  @apply text-brand hover:bg-brand hover:text-white;
+  border-image-source: url('/assets/icons/btn.svg');
+}
+
+.btn-outlined-white {
+  @apply text-white hover:bg-white hover:text-brand;
+  border-image-source: url('/assets/icons/btn-white.svg');
+}
+
+.btn-outlined-ink {
+  @apply text-ink hover:bg-ink hover:text-white;
+  border-image-source: url('/assets/icons/btn-ink.svg');
+}
+/* ===== Button — Outlined : section end ===== */
+
+/* ===== Button — Link : section start ===== */
+.btn-link {
+    @apply relative w-fit inline-block cursor-pointer uppercase tracking-normal no-underline font-display text-14 leading-19 after:absolute after:bottom-0 after:left-0 after:h-1 after:w-0 after:transition-[width] after:bg-current after:duration-450 after:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:after:w-full;
+}
+
+.btn-link-brand {
+  @apply text-brand;
+}
+
+.btn-link-white {
+  @apply text-white;
+}
+
+.btn-link-ink {
+  @apply text-ink;
+}
+/* ===== Button — Link : section end ===== */
+
+/* ===== Form Field — Shared : section start ===== */
+.field-required-mark {
+  @apply text-red-500;
+}
+
+.field-error-text {
+  @apply text-11 leading-14 text-red-500;
+}
+/* ===== Form Field — Shared : section end ===== */
+
+/* ===== Input : section start ===== */
+.input {
+  @apply flex flex-col gap-4;
+}
+
+.input-label {
+  @apply text-12 leading-18 font-body font-normal text-brand;
+}
+
+.input-field {
+  @apply w-full h-44 px-10 bg-transparent text-12 font-body text-brand placeholder:text-brand placeholder:opacity-33 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2;
+  border-style: solid;
+  border-width: 1px;
+  border-image-slice: 1;
+  border-image-width: 1px;
+  border-image-repeat: stretch;
+  border-image-source: url('/assets/icons/box-border-70.svg');
+}
+/* ===== Input : section end ===== */
+
+/* ===== Date Picker : section start ===== */
+.date-picker-field-wrap {
+  @apply relative;
+}
+
+.date-picker-field-wrap .input-field {
+  @apply cursor-pointer pr-32;
+}
+
+.date-picker-icon {
+  @apply pointer-events-none absolute top-1/2 right-10 h-14 w-14 -translate-y-1/2 bg-brand opacity-70;
+  -webkit-mask-image: url('/assets/icons/calendar.svg');
+  mask-image: url('/assets/icons/calendar.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.date-picker-panel {
+  @apply absolute top-[calc(100%+8px)] left-0 z-20 w-256 bg-white p-16;
+  border-style: solid;
+  border-width: 1px;
+  border-image-slice: 1;
+  border-image-width: 1px;
+  border-image-repeat: stretch;
+  border-image-source: url('/assets/icons/box-border-70.svg');
+}
+
+.date-picker-nav {
+  @apply flex items-center justify-between;
+}
+
+.date-picker-nav-btn {
+  @apply h-16 w-16 cursor-pointer bg-brand opacity-70 transition-opacity hover:opacity-100;
+  -webkit-mask-image: url('/assets/icons/select-chevron.svg');
+  mask-image: url('/assets/icons/select-chevron.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.date-picker-nav-prev {
+  @apply rotate-90;
+}
+
+.date-picker-nav-next {
+  @apply -rotate-90;
+}
+
+.date-picker-month-label {
+  @apply text-12 font-body font-medium text-brand;
+}
+
+.date-picker-weekdays {
+  @apply mt-12 grid grid-cols-7 gap-4;
+}
+
+.date-picker-weekday {
+  @apply text-10 font-body text-brand text-center opacity-50;
+}
+
+.date-picker-days {
+  @apply mt-4 grid grid-cols-7 gap-4;
+}
+
+.date-picker-day {
+  @apply h-28 w-28 cursor-pointer rounded-full text-11 font-body text-brand transition-colors hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2;
+}
+
+.date-picker-day-today {
+  @apply font-semibold text-gold;
+}
+
+.date-picker-day-selected {
+  @apply bg-brand text-white hover:bg-brand;
+}
+
+.date-picker-day-disabled {
+  @apply cursor-not-allowed opacity-25 hover:bg-transparent;
+}
+/* ===== Date Picker : section end ===== */
+
+/* ===== Select : section start ===== */
+.select {
+  @apply flex flex-col gap-4;
+}
+
+.select-label {
+  @apply text-12 leading-18 font-body font-normal text-brand;
+}
+
+.select-field-wrap {
+  @apply relative;
+}
+
+.select-field {
+  @apply w-full h-44 px-10 bg-transparent appearance-none cursor-pointer text-12 font-body text-brand focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2;
+  border-style: solid;
+  border-width: 1px;
+  border-image-slice: 1;
+  border-image-width: 1px;
+  border-image-repeat: stretch;
+  border-image-source: url('/assets/icons/box-border-70.svg');
+}
+
+.select-field:has(option[value=""]:checked) {
+  @apply opacity-33;
+}
+
+.select-chevron {
+  @apply absolute top-1/2 right-10 -translate-y-1/2 w-8 h-4 bg-brand opacity-70 pointer-events-none;
+  -webkit-mask-image: url('/assets/icons/select-chevron.svg');
+  mask-image: url('/assets/icons/select-chevron.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* ===== Select : section end ===== */
+
+/* ===== Textarea : section start ===== */
+.textarea {
+  @apply flex flex-col gap-4;
+}
+
+.textarea-label {
+  @apply text-12 leading-18 font-body font-normal text-brand;
+}
+
+.textarea-field {
+  @apply w-full min-h-126 px-10 pt-12 bg-transparent resize-none text-12 font-body text-brand placeholder:text-brand placeholder:opacity-33 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2;
+  border-style: solid;
+  border-width: 1px;
+  border-image-slice: 1;
+  border-image-width: 1px;
+  border-image-repeat: stretch;
+  border-image-source: url('/assets/icons/box-border-70.svg');
+}
+/* ===== Textarea : section end ===== */
+
+/* ===== Checkbox : section start ===== */
+.checkbox {
+  @apply relative;
+}
+
+.checkbox-input {
+  @apply sr-only;
+}
+
+.checkbox-label {
+  @apply relative flex items-center gap-8 cursor-pointer;
+}
+
+.checkbox-input:focus-visible ~ .checkbox-label {
+  @apply outline-2 outline-brand outline-offset-2;
+}
+
+.checkbox-box {
+  @apply relative shrink-0 w-16 h-16;
+}
+
+.checkbox-box-outline,
+.checkbox-box-fill,
+.checkbox-box-tick {
+  @apply absolute inset-0 transition-opacity duration-300;
+}
+
+.checkbox-box-outline {
+  @apply bg-brand opacity-70;
+  -webkit-mask-image: url('/assets/icons/checkbox-outline.svg');
+  mask-image: url('/assets/icons/checkbox-outline.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.checkbox-box-fill {
+  @apply bg-brand opacity-0;
+}
+
+.checkbox-box-tick {
+  @apply bg-white opacity-0;
+  -webkit-mask-image: url('/assets/icons/checkbox-tick.svg');
+  mask-image: url('/assets/icons/checkbox-tick.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.checkbox-input:checked ~ .checkbox-label .checkbox-box-outline {
+  opacity: 0;
+}
+
+.checkbox-input:checked ~ .checkbox-label .checkbox-box-fill,
+.checkbox-input:checked ~ .checkbox-label .checkbox-box-tick {
+  opacity: 1;
+}
+/* ===== Checkbox : section end ===== */
+
+/* ===== Checkbox Card : section start ===== */
+.checkbox-card {
+  @apply relative;
+}
+
+.checkbox-card-input {
+  @apply sr-only;
+}
+
+.checkbox-card-label {
+  @apply relative flex items-start gap-14 max-992:gap-11 cursor-pointer pl-14 max-992:pl-17 pr-24 max-992:pr-16 pt-11 max-992:pt-21 pb-12 max-992:pb-17;
+  border-style: solid;
+  border-width: 1px;
+  border-image-slice: 1;
+  border-image-width: 1px;
+  border-image-repeat: stretch;
+  border-image-source: url('/assets/icons/box-border-dim.svg');
+}
+
+.checkbox-card-input:checked ~ .checkbox-card-label {
+  border-image-source: url('/assets/icons/box-border.svg');
+}
+
+.checkbox-card-input:focus-visible ~ .checkbox-card-label {
+  @apply outline-2 outline-brand outline-offset-2;
+}
+
+.checkbox-card-checkbox {
+  @apply relative shrink-0 w-16 h-14 mt-6 max-992:mt-4;
+}
+
+.checkbox-card-checkbox-outline,
+.checkbox-card-checkbox-fill,
+.checkbox-card-checkbox-tick {
+  @apply absolute inset-0 transition-opacity duration-300;
+}
+
+.checkbox-card-checkbox-outline {
+  @apply bg-brand;
+  -webkit-mask-image: url('/assets/icons/checkbox-outline.svg');
+  mask-image: url('/assets/icons/checkbox-outline.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.checkbox-card-checkbox-fill {
+  @apply bg-brand opacity-0;
+}
+
+.checkbox-card-checkbox-tick {
+  @apply bg-white opacity-0;
+  -webkit-mask-image: url('/assets/icons/checkbox-tick.svg');
+  mask-image: url('/assets/icons/checkbox-tick.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.checkbox-card-description {
+  @apply max-w-full;
+}
+
+.checkbox-card-input:checked ~ .checkbox-card-label .checkbox-card-checkbox-outline {
+  opacity: 0;
+}
+
+.checkbox-card-input:checked ~ .checkbox-card-label .checkbox-card-checkbox-fill,
+.checkbox-card-input:checked ~ .checkbox-card-label .checkbox-card-checkbox-tick {
+  opacity: 1;
+}
+/* ===== Checkbox Card : section end ===== */
+
+/* ===== Checkbox Options List : section start ===== */
+.checkbox-options-list:has(.checkbox-card:hover) .checkbox-card {
+  @apply 992:opacity-33 992:transition-opacity 992:duration-300;
+}
+
+.checkbox-options-list .checkbox-card:hover,
+.checkbox-options-list .checkbox-card:has(.checkbox-card-input:checked) {
+  @apply 992:opacity-100!;
+}
+/* ===== Checkbox Options List : section end ===== */
+
+/* ===== Stepper : section start ===== */
+.stepper {
+  @apply flex items-center gap-4;
+}
+
+.stepper-button {
+  @apply flex items-center justify-center w-36 h-36 shrink-0
+         text-xs font-body text-brand cursor-pointer
+         transition-opacity duration-300
+         disabled:cursor-not-allowed disabled:opacity-30
+         border-2 border-solid
+         [border-image-slice:1]
+         [border-image-width:2px]
+         [border-image-repeat:stretch]
+         [border-image-source:url('/assets/icons/box-border-70.svg')];
+}
+
+.stepper-button:disabled {
+  @apply opacity-33;
+}
+
+.stepper-value {
+  @apply w-40 text-center text-12 font-body text-brand;
+}
+
+.stepper-value-min {
+  @apply opacity-33;
+}
+/* ===== Stepper : section end ===== */
+
+/* ===== Counter Field : section start ===== */
+.counter-field {
+  @apply relative items-center py-12 border-b border-divider;
+}
+
+.counter-field--with-sub-label {
+  @apply py-17;
+}
+
+.counter-field-sub-label {
+  @apply opacity-33;
+}
+/* ===== Counter Field : section end ===== */
+
+/* ===== Enquiry Form block : section start ===== */
+/* Dark treatment for the `enquiryForm` block (src/components/sections/EnquiryForm.tsx). Scoped to
+   `.enquiry-form-section` so the same RenderForm output keeps its light styling at /enquire/<slug>.
+
+   This is a genuine re-skin, not a colour tweak. The shared form components are built for a light
+   ground and encode that in three ways that all fail on the brand colour:
+     1. every label and value is `text-brand` — the same #233033 as this band's background;
+     2. the chevron, calendar and checkbox "icons" are masked SVGs coloured with `bg-brand`, so
+        they are invisible rather than merely dark;
+     3. `.checkbox-card-label` draws its box with `border-image-source: box-border.svg`, a
+        hand-drawn dark stroke.
+   Each one is overridden below. Values follow the Coming Soon design. */
+
+.enquiry-form-bg {
+  @apply pointer-events-none select-none object-cover opacity-[0.63] mix-blend-multiply;
+}
+
+.enquiry-form-eyebrow {
+  @apply font-accent text-24 leading-35 m-0 text-white;
+}
+
+.enquiry-form-title {
+  @apply mt-12 max-992:mb-32 mb-45;
+}
+
+/* Stack injects its gaps as the `--gap` / `--gap-mobile` custom properties, consumed by
+   `.stack-gap` (css/utilities.css) — so a `gap-30` utility cannot win and the properties have to
+   be set directly. The form root is a Stack at gap-64 and RenderForm hardcodes gap-14 on the rows
+   it pairs; the design runs 30px between field groups and a 51px column gutter (332 + 51 + 332
+   inside the 715px block).
+
+   `!important` is load-bearing: Stack writes both properties as inline styles, so a plain
+   stylesheet declaration never applies. */
+.enquiry-form-section .enquiry-form-fields > .stack-gap {
+  --gap: 30px !important;
+  --gap-mobile: 24px !important;
+}
+
+.enquiry-form-section .enquiry-form-fields .stack-gap.flex-row {
+  --gap: 51px !important;
+}
+
+/* --- labels ------------------------------------------------------------- */
+/* `.checkbox-options-heading` and the counter labels are rendered by Heading/Prose with
+   `color="brand"` and have no stylesheet rule of their own, so without these they are
+   #233033-on-#233033 — present in the DOM, invisible on screen. */
+.enquiry-form-section .input-label,
+.enquiry-form-section .select-label,
+.enquiry-form-section .textarea-label,
+.enquiry-form-section .checkbox-options-heading,
+.enquiry-form-section .checkbox-card-title,
+.enquiry-form-section .counter-field-label,
+.enquiry-form-section .counter-field-label-text {
+  @apply font-display text-12 text-white;
+}
+
+.enquiry-form-section .checkbox-options-subtext,
+.enquiry-form-section .counter-field-sub-label,
+.enquiry-form-section .checkbox-card-description,
+.enquiry-form-section .prose p {
+  @apply text-white/70;
+}
+
+/* --- text, select and textarea ------------------------------------------ */
+/* The light theme's fields are borderless (`.input`/`.select`/`.textarea` are bare flex columns);
+   the Coming Soon design gives them a 1px hairline, so the border is added here, not overridden. */
+.enquiry-form-section .input-field,
+.enquiry-form-section .select-field,
+.enquiry-form-section .textarea-field {
+  @apply h-40 w-full rounded-none bg-transparent px-13 font-body text-12 text-white;
+  /* Declared literally. `@apply border border-white/80` reported a 1px computed border-width but
+     painted no line, while every other utility in the same rule applied normally. Note this is
+     specific to the all-sides `border`: `@apply border-b` paints fine in this file (see
+     `.counter-field`). Mechanism not established — the longhand is simply what works. */
+  border: 1px solid rgb(255 255 255 / 0.8);
+}
+
+.enquiry-form-section .input-field::placeholder,
+.enquiry-form-section .textarea-field::placeholder {
+  @apply text-white/50;
+}
+
+.enquiry-form-section .select-field:has(option[value='']:checked) {
+  @apply text-white/50 opacity-100;
+}
+
+/* `.textarea-field` carries `min-h-126`, which silently beat an `h-121` alone. */
+.enquiry-form-section .textarea-field {
+  @apply h-121 min-h-121 py-11;
+}
+
+/* Native select popups inherit the OS palette, not the band. */
+.enquiry-form-section .select-field option {
+  @apply bg-brand text-white;
+}
+
+/* --- masked-SVG icons --------------------------------------------------- */
+/* These are `background-color` on a masked element, NOT borders or text. */
+.enquiry-form-section .select-chevron,
+.enquiry-form-section .date-picker-icon {
+  @apply bg-white;
+}
+
+/* --- option-selector (radio rows) --------------------------------------- */
+/* The design shows a plain 18px circle and a label, with no surrounding card, so the card's
+   border-image, padding and checkbox mask are all dropped and the control is rebuilt in CSS.
+   Rebuilt rather than re-masked because the shipped mask asset is a square checkbox and the
+   design calls for a circle; swapping it would need a new SVG from the designer. */
+.enquiry-form-section .checkbox-card-label {
+  @apply gap-15 max-992:gap-15 border-0 p-0 max-992:p-0;
+  border-image-source: none;
+}
+
+.enquiry-form-section .checkbox-card-checkbox {
+  @apply relative h-18 w-18 shrink-0 rounded-full border border-white/80 bg-transparent;
+}
+
+.enquiry-form-section .checkbox-card-checkbox-outline,
+.enquiry-form-section .checkbox-card-checkbox-fill,
+.enquiry-form-section .checkbox-card-checkbox-tick {
+  @apply hidden;
+}
+
+.enquiry-form-section .checkbox-card-input:checked ~ .checkbox-card-label .checkbox-card-checkbox::after {
+  @apply absolute inset-4 rounded-full bg-white;
+  content: '';
+}
+
+.enquiry-form-section .checkbox-options-list {
+  @apply mt-15 flex flex-col gap-10;
+}
+
+/* --- counters ----------------------------------------------------------- */
+/* NOTE: structurally unlike the design, which draws `-  3  +` inside a 40px bordered box. The
+   shipped Counter is a label-left / stepper-right row with a bottom rule. Made legible here;
+   matching the design needs a change to the Counter component (or a design concession). */
+.enquiry-form-section .counter-field {
+  @apply border-b-white/30;
+}
+
+.enquiry-form-section .stepper-button,
+.enquiry-form-section .stepper-value {
+  @apply text-white;
+}
+
+/* --- submit ------------------------------------------------------------- */
+/* RenderForm hardcodes the brand-coloured submit; on the dark band it needs the light outline.
+   Overridden here rather than in RenderForm so /enquire/<slug> is untouched. */
+.enquiry-form-section .btn-outlined-brand {
+  @apply border-header-light font-display text-14 text-header-light border-2 uppercase;
+}
+
+.enquiry-form-section .btn-outlined-brand:hover {
+  @apply bg-header-light text-brand;
+}
+
+/* This block ENDS a page, taking the site footer's place (the Coming Soon design has no footer).
+   Done with `:has()` rather than in ConditionalFooter because that component reads `usePathname()`,
+   which returns "/" on a coming-soon host — the host rewrite is internal, so the path cannot
+   distinguish it from the home page. Reading the Host header in the root layout instead would opt
+   the entire statically-prerendered tree into dynamic rendering. If an explicit editor-facing
+   toggle is ever wanted, add a "hide footer" field to Pages and pass it down. */
+body:has(.enquiry-form-section) .site-footer {
+  @apply hidden;
+}
+
+/* Header treatment for the same pages: the design keeps only the logo, the Book Now button and a
+   "Plan your stay" text link — no navigation, no menu. Same `:has()` trigger as the footer above,
+   for the same reason. */
+.site-header-secondary-cta {
+  @apply hidden;
+}
+
+body:has(.enquiry-form-section) .site-header-secondary-cta {
+  @apply 1023:inline-flex;
+}
+
+body:has(.enquiry-form-section) .navigation-panel,
+body:has(.enquiry-form-section) .site-header-menu-toggle {
+  @apply hidden;
+}
+
+/* Coming Soon drops every CTA that navigates deeper into the site — those pages do not exist on a
+   standalone link. Two are kept and re-pointed at booking/enquiry in content instead
+   (`contentIntro`, and the `horizontalScroll` pair that becomes Book Now / Plan your stay).
+   
+   Done in CSS rather than by clearing the fields because each block's `cta` group uses the shared
+   `Button` field set, whose `label` is required — Payload validates a group's fields even when the
+   group is empty (the same trap `OptionalNavigationLinks` in src/fields/NavigationLinks.ts was
+   added for). Making them clearable needs an `OptionalButton`, guards in six section components
+   and a migration rebuilding six live tables to drop NOT NULL. Not worth that risk for a page the
+   middleware already gates to a single route. */
+body:has(.enquiry-form-section) :is(#scrapbook-intro, #visual-flow, #signature-feature, #feature-highlight, #content-highlight)
+  :is(.btn-link, .btn-outlined) {
+  @apply hidden;
+}
+
+/* `.pressed-flowers-section` carries `1024:mb-[-100vh]` (css/utilities.css) so it overlaps whatever
+   follows — the effect that pulls the site footer up beneath the flowers. The enquiry band must not
+   be overlapped: on the Coming Soon page the two are adjacent and the band was covered exactly,
+   disappearing entirely. Cancelled here rather than by adding a compensating `margin-top` to the
+   band, so the band stays reusable anywhere. The matching JS guard is in PressedFlowers.tsx —
+   both are needed, since the component refines this margin at runtime. */
+.pressed-flowers-section:has(+ .enquiry-form-section) {
+  @apply mb-0!;
+}
+
+/* ===== Enquiry Form block : section end ===== */

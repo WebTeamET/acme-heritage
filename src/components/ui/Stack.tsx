@@ -1,0 +1,85 @@
+import React from 'react'
+
+import { cn } from '@/lib/utils'
+
+type StackDirection = 'row' | 'col' | 'row-reverse' | 'col-reverse'
+
+interface StackProps {
+  as?: React.ElementType
+  /** Layout direction. Defaults to vertical. */
+  direction?: StackDirection
+  /** Mobile direction (≤992). Defaults to `direction`. */
+  mobileDirection?: StackDirection
+  /** Desktop gap in px. Defaults to 32. */
+  gap?: number
+  /** Mobile gap in px (≤992). Defaults to 24. */
+  mobileGap?: number
+  /** Cross-axis alignment. */
+  align?: 'start' | 'center' | 'end' | 'stretch'
+  /** Main-axis distribution. */
+  justify?: 'start' | 'center' | 'end' | 'between'
+  className?: string
+  children: React.ReactNode
+}
+
+const directionMap: Record<StackDirection, string> = {
+  col: 'flex-col',
+  row: 'flex-row',
+  'col-reverse': 'flex-col-reverse',
+  'row-reverse': 'flex-row-reverse',
+}
+
+const mobileDirectionMap: Record<StackDirection, string> = {
+  col: 'max-992:flex-col',
+  row: 'max-992:flex-row',
+  'col-reverse': 'max-992:flex-col-reverse',
+  'row-reverse': 'max-992:flex-row-reverse',
+}
+
+const alignMap: Record<NonNullable<StackProps['align']>, string> = {
+  start: 'items-start',
+  center: 'items-center',
+  end: 'items-end',
+  stretch: 'items-stretch',
+}
+
+const justifyMap: Record<NonNullable<StackProps['justify']>, string> = {
+  start: 'justify-start',
+  center: 'justify-center',
+  end: 'justify-end',
+  between: 'justify-between',
+}
+
+/**
+ * Flexbox layout primitive for spacing items consistently. Gap values are
+ * injected as CSS custom properties and consumed by the `.stack-gap` class
+ * (css/utilities.css) so desktop/mobile gaps can differ without a second
+ * Tailwind class per breakpoint.
+ */
+export function Stack({
+  as: Tag = 'div',
+  direction = 'col',
+  mobileDirection,
+  gap = 32,
+  mobileGap = 24,
+  align,
+  justify,
+  className,
+  children,
+}: StackProps) {
+  return (
+    <Tag
+      className={cn(
+        'flex stack-gap',
+        directionMap[direction],
+        mobileDirection && mobileDirectionMap[mobileDirection],
+        align && alignMap[align],
+        justify && justifyMap[justify],
+        className,
+      )}
+      style={{ '--gap': `${gap}px`, '--gap-mobile': `${mobileGap}px` } as React.CSSProperties}
+    >
+      {children}
+    </Tag>
+  )
+}
