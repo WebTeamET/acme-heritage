@@ -64,6 +64,3 @@ node_modules/
 # including any hooks declared in skill/agent frontmatter (they travel with the committed skill).
 .claude/settings.json
 .claude/settings.local.json
-docs
-wrangler.jsonc
-src/config/site.config.ts

@@ -78,7 +78,7 @@ describe('Form submission notifications', () => {
     send.mockRestore()
   })
 
-  it('adds leads_id ZHI and UTM rows to the Stay enquiry notification', async () => {
+  it('adds leads_id ACM and UTM rows to the Stay enquiry notification', async () => {
     // Reuse the site's Stay enquiry type when the DB has one (slug is unique); else create it.
     const existing = await payload.find({ collection: 'enquiries', where: { slug: { equals: 'stay' } }, depth: 0, limit: 1 })
     const created = existing.docs[0]
@@ -102,7 +102,7 @@ describe('Form submission notifications', () => {
       if (created === null) await payload.delete({ collection: 'form-submissions', id: submission.id })
 
       const html = (send.mock.calls[0][0] as Record<string, string>).html
-      expect(html).toMatch(/leads_id<\/th><td[^>]*>ZHI<\/td>/)
+      expect(html).toMatch(/leads_id<\/th><td[^>]*>ACM<\/td>/)
       expect(html).toMatch(/utm_source<\/th><td[^>]*>google<\/td>/)
       expect(html).toMatch(/utm_campaign<\/th><td[^>]*>autumn<\/td>/)
     } finally {

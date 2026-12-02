@@ -1,0 +1,165 @@
+{
+	// One of THREE per-clone files to edit when cloning the boilerplate:
+	//   1. src/config/site.config.ts → names, brand text, emails (app + scripts)
+	//   2. src/app/(frontend)/styles.css @theme → visual tokens (colours, fonts)
+	//   3. this file → infrastructure (worker/db/bucket names, domains, resource IDs)
+	// You normally do NOT edit this by hand — `pnpm setup:cloudflare` (driven by the
+	// setup-cloudflare skill) provisions the resources and patches the names/ids/account below.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "acmeheritage",
+	// account_id is pinned in below "name" by `pnpm setup:cloudflare`; until then it is absent so
+	// wrangler uses your logged-in account (or the CLOUDFLARE_ACCOUNT_ID env var) during provisioning.
+	// Production runtime environment signal (read at request time via process.env).
+	// Used to distinguish staging from production inside the Worker. See env.staging below.
+	"vars": {
+		"APP_ENV": "production",
+	},
+	// Production custom domain. Left commented until the zone's nameservers are delegated and the
+	// domain is owned — uncomment (filling the real apex/www host) and redeploy at launch. Verify no
+	// conflicting manual DNS/route record exists for www before the first custom_domain deploy.
+	// "routes": [
+	// 	{ "pattern": "<domain>", "custom_domain": true },
+	// 	{ "pattern": "www.<domain>", "custom_domain": true },
+	// ],
+	// Pre-launch the site is served on *.workers.dev. Uncomment the routes above once the domain is decided.
+	"workers_dev": true,
+	"compatibility_date": "2025-08-15",
+	"compatibility_flags": [
+		// Enable Node.js API
+		// see https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag
+		"nodejs_compat",
+		// Allow to fetch URLs in your app
+		// see https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public
+		"global_fetch_strictly_public",
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS",
+	},
+	"d1_databases": [
+		{
+			"binding": "D1",
+			"database_id": "DATABASE_ID",
+			"database_name": "acmeheritage",
+			"remote": true,
+		},
+	],
+	// KV namespace backing CMS-managed redirects (src/middleware.ts reads this; the
+	// redirects collection hooks write to it). The `binding` (KV) is the code-facing
+	// name and stays identical across environments (like the D1/R2 bindings); only the
+	// Cloudflare namespace *title* differs per environment, following the same slug
+	// convention as D1/R2 (production: "<slug>", staging: "<slug>-staging").
+	// `pnpm setup:cloudflare` creates these and pastes the returned ids below.
+	// Local dev emulates this namespace via Miniflare regardless of the id.
+	"kv_namespaces": [
+		{
+			"binding": "KV",
+			"id": "KV_ID",
+		},
+	],
+	"services": [
+		// The service should match the "name" of your worker
+		// {
+		//   "binding": "WORKER_SELF_REFERENCE",
+		//   "service": "acmeheritage"
+		// },
+	],
+	"r2_buckets": [
+		{
+			"binding": "R2",
+			"bucket_name": "acmeheritage",
+			"preview_bucket_name": "acmeheritage",
+		},
+		// Create a R2 binding with the binding name "NEXT_INC_CACHE_R2_BUCKET"
+		// {
+		//   "binding": "NEXT_INC_CACHE_R2_BUCKET",
+		//   "bucket_name": "<BUCKET_NAME>",
+		// },
+	],
+	"observability": {
+		"enabled": false,
+		"head_sampling_rate": 1,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"persist": true,
+			"invocation_logs": true,
+		},
+		"traces": {
+			"enabled": true,
+			"persist": true,
+			"head_sampling_rate": 1,
+		},
+	},
+	// Staging environment. Deployed via `CLOUDFLARE_ENV=staging pnpm run deploy` (see deploy:staging).
+	// NOTE: named environments do NOT inherit top-level bindings — d1_databases, r2_buckets,
+	// observability and any other bindings must be repeated here. account_id and main ARE inherited.
+	"env": {
+		"staging": {
+			"name": "acmeheritage-staging",
+			// Runtime environment signal for this Worker.
+			"vars": {
+				"APP_ENV": "staging",
+			},
+			// Staging custom domain — uncomment (filling the real host) and redeploy once the zone is owned.
+			// "routes": [
+			// 	{ "pattern": "staging.<domain>", "custom_domain": true },
+			// ],
+			//
+			// MUST stay true if `routes` is ever added. Wrangler disables the *.workers.dev route as soon as
+			// a `routes` block is present unless this is set explicitly — which silently took the
+			// staging review URL offline (Cloudflare served `error code: 1042` on every path) the
+			// first time the route above was deployed. src/lib/serverUrl.ts also derives the
+			// pre-launch origin from that URL, so it has to keep working.
+			"workers_dev": true,
+			// Mirrors the (empty) top-level services. Binding-type keys are not inherited by named
+			// environments, so wrangler warns if it's missing. If you add a WORKER_SELF_REFERENCE
+			// service later, set its "service" to this worker's name ("acmeheritage-staging").
+			"services": [],
+			// Separate staging D1 (isolated from production).
+			"d1_databases": [
+				{
+					"binding": "D1",
+					"database_id": "DATABASE_ID",
+					"database_name": "acmeheritage-staging",
+					"remote": true,
+				},
+			],
+			// Separate staging KV for redirects (binding-type keys are not inherited).
+			// Keep the binding KV; the namespace title carries the -staging suffix, exactly
+			// like the staging D1/R2 names ("<slug>-staging").
+			"kv_namespaces": [
+				{
+					"binding": "KV",
+					"id": "KV_ID",
+				},
+			],
+			// Separate staging R2 bucket (isolated from production).
+			"r2_buckets": [
+				{
+					"binding": "R2",
+					"bucket_name": "acmeheritage-staging",
+					"preview_bucket_name": "acmeheritage-staging",
+				},
+			],
+			// observability is not inherited into named envs — repeat it.
+			"observability": {
+				"enabled": false,
+				"head_sampling_rate": 1,
+				"logs": {
+					"enabled": true,
+					"head_sampling_rate": 1,
+					"persist": true,
+					"invocation_logs": true,
+				},
+				"traces": {
+					"enabled": true,
+					"persist": true,
+					"head_sampling_rate": 1,
+				},
+			},
+		},
+	},
+
+}

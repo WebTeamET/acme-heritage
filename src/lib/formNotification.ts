@@ -10,7 +10,7 @@ interface SubmissionValue {
 
 /**
  * Lead-routing IDs, keyed by Enquiry Type slug (src/collections/Enquiries.ts). A submission to the
- * form linked from that type gets a `leads_id` row at the top of its notification, which the the core team
+ * form linked from that type gets a `leads_id` row at the top of its notification, which the
  * leads inbox (BCC) uses to attribute the lead.
  */
 const LEADS_IDS: Record<string, string> = {
